@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Inscription - Plateforme E-Learning Python{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 2rem auto;">
+    <h1 class="card-title">Inscription</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_username">{{ form.username.label }}</label>
+            {{ form.username }}
+            {% if form.username.errors %}
+                <ul class="errorlist">
+                    {% for error in form.username.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="id_first_name">{{ form.first_name.label }}</label>
+            {{ form.first_name }}
+        </div>
+        
+        <div class="form-group">
+            <label for="id_last_name">{{ form.last_name.label }}</label>
+            {{ form.last_name }}
+        </div>
+        
+        <div class="form-group">
+            <label for="id_email">{{ form.email.label }}</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <ul class="errorlist">
+                    {% for error in form.email.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="id_password1">{{ form.password1.label }}</label>
+            {{ form.password1 }}
+            {% if form.password1.errors %}
+                <ul class="errorlist">
+                    {% for error in form.password1.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {% if form.password1.help_text %}
+                <small style="color: #7f8c8d;">{{ form.password1.help_text }}</small>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="id_password2">{{ form.password2.label }}</label>
+            {{ form.password2 }}
+            {% if form.password2.errors %}
+                <ul class="errorlist">
+                    {% for error in form.password2.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {% if form.password2.help_text %}
+                <small style="color: #7f8c8d;">{{ form.password2.help_text }}</small>
+            {% endif %}
+        </div>
+        
+        <button type="submit" class="btn btn-success" style="width: 100%; font-size: 1.1rem; padding: 1rem;">S'inscrire</button>
+    </form>
+    
+    <div style="margin-top: 2rem; text-align: center;">
+        <p>Vous avez déjà un compte ? <a href="{% url 'accounts:login' %}">Connectez-vous</a></p>
+    </div>
+</div>
+{% endblock %}

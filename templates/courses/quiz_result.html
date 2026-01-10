@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Résultat de l'évaluation - {{ lesson.title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="card-title">Résultat de l'évaluation</h1>
+    
+    <div style="text-align: center; margin: 2rem 0;">
+        <div class="stat-card" style="max-width: 400px; margin: 0 auto;">
+            <div class="stat-number" style="font-size: 4rem; color: {% if attempt.passed %}#27ae60{% else %}#e74c3c{% endif %};">
+                {{ attempt.score|floatformat:1 }}%
+            </div>
+            <div class="stat-label" style="font-size: 1.5rem; color: {% if attempt.passed %}#27ae60{% else %}#e74c3c{% endif %}; font-weight: bold;">
+                {% if attempt.passed %}Réussi ! ✓{% else %}Échoué{% endif %}
+            </div>
+            <p style="margin-top: 1rem;">Score minimum requis : {{ quiz.passing_score }}%</p>
+        </div>
+    </div>
+    
+    <div style="margin-top: 2rem;">
+        <p><strong>Date de tentative :</strong> {{ attempt.attempted_at|date:"d/m/Y à H:i" }}</p>
+    </div>
+    
+    <div style="margin-top: 2rem;">
+        <a href="{% url 'courses:lesson_detail' course.slug lesson.slug %}" class="btn btn-primary">Retour à la leçon</a>
+        <a href="{% url 'courses:take_quiz' course.slug lesson.slug %}" class="btn btn-secondary" style="margin-left: 1rem;">Réessayer</a>
+    </div>
+</div>
+{% endblock %}

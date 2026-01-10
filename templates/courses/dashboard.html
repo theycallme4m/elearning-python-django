@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Tableau de bord - {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="card-title">Tableau de bord - {{ user.username }}</h1>
+    <p>Bienvenue sur votre tableau de bord. Suivez votre progression ici.</p>
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_courses }}</div>
+        <div class="stat-label">Cours inscrits</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ completed_courses }}</div>
+        <div class="stat-label">Cours terminés</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_lessons_completed }}</div>
+        <div class="stat-label">Leçons complétées</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_quizzes_passed }}</div>
+        <div class="stat-label">Évaluations réussies</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2 class="card-title">Mes cours</h2>
+    {% if enrollments %}
+        <div class="grid">
+            {% for enrollment in enrollments %}
+                <div class="card">
+                    <h3>{{ enrollment.course.title }}</h3>
+                    <p><strong>Inscrit le :</strong> {{ enrollment.enrolled_at|date:"d/m/Y" }}</p>
+                    {% if enrollment.completed %}
+                        <p style="color: #27ae60; font-weight: bold;">✓ Cours terminé</p>
+                    {% else %}
+                        <p style="color: #7f8c8d;">En cours</p>
+                    {% endif %}
+                    <a href="{% url 'courses:course_detail' enrollment.course.slug %}" class="btn btn-primary">Continuer</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Vous n'êtes inscrit à aucun cours pour le moment.</p>
+        <a href="{% url 'courses:course_list' %}" class="btn btn-primary">Découvrir les cours</a>
+    {% endif %}
+</div>
+
+{% if recent_progress %}
+    <div class="card">
+        <h2 class="card-title">Dernières leçons complétées</h2>
+        <ul style="list-style: none; padding: 0;">
+            {% for progress in recent_progress %}
+                <li style="padding: 1rem; margin-bottom: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+                    <strong>{{ progress.lesson.title }}</strong> - {{ progress.lesson.course.title }}
+                    <span style="float: right; color: #7f8c8d;">{{ progress.completed_at|date:"d/m/Y" }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
+{% if recent_quiz_attempts %}
+    <div class="card">
+        <h2 class="card-title">Dernières évaluations</h2>
+        <ul style="list-style: none; padding: 0;">
+            {% for attempt in recent_quiz_attempts %}
+                <li style="padding: 1rem; margin-bottom: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+                    <strong>{{ attempt.quiz.lesson.title }}</strong>
+                    <span style="float: right;">
+                        <strong style="color: {% if attempt.passed %}#27ae60{% else %}#e74c3c{% endif %};">
+                            {{ attempt.score|floatformat:1 }}% {% if attempt.passed %}✓{% endif %}
+                        </strong>
+                    </span>
+                    <br>
+                    <small style="color: #7f8c8d;">{{ attempt.attempted_at|date:"d/m/Y à H:i" }}</small>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+{% endblock %}

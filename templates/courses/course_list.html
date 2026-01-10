@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des Cours - Plateforme E-Learning Python{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="card-title">Tous les Cours</h1>
+    <p>Découvrez tous nos cours pour apprendre Python pas à pas.</p>
+</div>
+
+{% if courses %}
+    <div class="grid">
+        {% for course in courses %}
+            <div class="card">
+                <h3>{{ course.title }}</h3>
+                <p>{{ course.description|truncatewords:30 }}</p>
+                <p><strong>Nombre de leçons :</strong> {{ course.lesson_count }}</p>
+                {% if course.is_enrolled %}
+                    <p style="color: #27ae60; font-weight: bold;">✓ Inscrit</p>
+                    <a href="{% url 'courses:course_detail' course.slug %}" class="btn btn-primary">Continuer le cours</a>
+                {% else %}
+                    <a href="{% url 'courses:course_detail' course.slug %}" class="btn btn-primary">Voir le cours</a>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card">
+        <p>Aucun cours disponible pour le moment.</p>
+    </div>
+{% endif %}
+{% endblock %}

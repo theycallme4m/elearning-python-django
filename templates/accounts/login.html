@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Connexion - Plateforme E-Learning Python{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 2rem auto;">
+    <h1 class="card-title">Connexion</h1>
+    
+    {% if form.errors %}
+        <div class="alert alert-error">
+            Votre nom d'utilisateur et votre mot de passe ne correspondent pas. Veuillez réessayer.
+        </div>
+    {% endif %}
+    
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_username">Nom d'utilisateur</label>
+            <input type="text" name="username" id="id_username" required autofocus>
+        </div>
+        
+        <div class="form-group">
+            <label for="id_password">Mot de passe</label>
+            <input type="password" name="password" id="id_password" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Se connecter</button>
+    </form>
+    
+    <div style="margin-top: 2rem; text-align: center;">
+        <p>Vous n'avez pas de compte ? <a href="{% url 'accounts:register' %}">Inscrivez-vous</a></p>
+    </div>
+</div>
+{% endblock %}

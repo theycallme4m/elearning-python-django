@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.title }} - Plateforme E-Learning Python{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="card-title">{{ course.title }}</h1>
+    <p style="font-size: 1.1rem; margin-bottom: 1rem;">{{ course.description }}</p>
+    
+    {% if is_enrolled %}
+        <p style="color: #27ae60; font-weight: bold; margin-bottom: 1rem;">✓ Vous êtes inscrit à ce cours</p>
+    {% else %}
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'courses:enroll' course.slug %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success">S'inscrire au cours</button>
+            </form>
+        {% else %}
+            <p>Vous devez être connecté pour vous inscrire à ce cours.</p>
+            <a href="{% url 'accounts:login' %}" class="btn btn-primary">Se connecter</a>
+        {% endif %}
+    {% endif %}
+</div>
+
+{% if is_enrolled and lessons %}
+    <div class="card">
+        <h2 class="card-title">Leçons du cours</h2>
+        <ul style="list-style: none; padding: 0;">
+            {% for lesson in lessons %}
+                <li style="padding: 1rem; margin-bottom: 0.5rem; background: #f8f9fa; border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem;">{{ lesson.title }}</h3>
+                        {% if lesson.id in completed_lessons %}
+                            <span style="color: #27ae60; font-weight: bold;">✓ Complétée</span>
+                        {% else %}
+                            <span style="color: #7f8c8d;">Non complétée</span>
+                        {% endif %}
+                    </div>
+                    <a href="{% url 'courses:lesson_detail' course.slug lesson.slug %}" class="btn btn-primary">Voir la leçon</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% elif is_enrolled %}
+    <div class="card">
+        <p>Aucune leçon disponible pour ce cours.</p>
+    </div>
+{% endif %}
+{% endblock %}

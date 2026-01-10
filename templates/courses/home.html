@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Accueil - Plateforme E-Learning Python{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="card-title">Bienvenue sur la Plateforme E-Learning Python</h1>
+    <p style="font-size: 1.2rem; margin-bottom: 1rem;">
+        Apprenez les bases du langage Python de manière progressive et interactive.
+    </p>
+    <p>
+        Notre plateforme vous propose des cours structurés pour maîtriser les concepts fondamentaux de Python,
+        des variables aux fonctions, en passant par les conditions et les boucles.
+    </p>
+</div>
+
+<div class="card">
+    <h2 class="card-title">Cours disponibles</h2>
+    {% if courses %}
+        <div class="grid">
+            {% for course in courses %}
+                <div class="card">
+                    <h3>{{ course.title }}</h3>
+                    <p>{{ course.description|truncatewords:30 }}</p>
+                    <a href="{% url 'courses:course_detail' course.slug %}" class="btn btn-primary">Voir le cours</a>
+                </div>
+            {% endfor %}
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="{% url 'courses:course_list' %}" class="btn btn-primary">Voir tous les cours</a>
+        </div>
+    {% else %}
+        <p>Aucun cours disponible pour le moment.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2 class="card-title">Pourquoi apprendre Python ?</h2>
+    <ul style="margin-left: 2rem; line-height: 2;">
+        <li>Python est un langage simple et intuitif, parfait pour les débutants</li>
+        <li>Il est largement utilisé dans le développement web, la data science, et l'automatisation</li>
+        <li>Une grande communauté et de nombreuses ressources disponibles</li>
+        <li>Syntaxe claire et lisible qui favorise la productivité</li>
+    </ul>
+</div>
+{% endblock %}

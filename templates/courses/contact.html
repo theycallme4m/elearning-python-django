@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact - Plateforme E-Learning Python{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="card-title">Contactez-nous</h1>
+    <p>Vous avez une question ou besoin d'aide ? N'hésitez pas à nous contacter.</p>
+    
+    <form method="post" style="margin-top: 2rem;">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="name">Nom</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="subject">Sujet</label>
+            <input type="text" id="subject" name="subject" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Envoyer le message</button>
+    </form>
+    
+    <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #eee;">
+        <h2>Informations</h2>
+        <p><strong>Email :</strong> contact@python-elearning.com</p>
+        <p><strong>Support :</strong> support@python-elearning.com</p>
+    </div>
+</div>
+{% endblock %}

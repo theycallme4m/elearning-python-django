@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}À propos - Plateforme E-Learning Python{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="card-title">À propos de notre plateforme</h1>
+    
+    <div style="margin-bottom: 2rem;">
+        <h2>Notre mission</h2>
+        <p>
+            Notre plateforme E-Learning a pour objectif de rendre l'apprentissage de Python accessible à tous,
+            en particulier aux débutants. Nous proposons des cours structurés et progressifs qui vous permettront
+            de maîtriser les bases du langage Python de manière efficace et interactive.
+        </p>
+    </div>
+    
+    <div style="margin-bottom: 2rem;">
+        <h2>Ce que nous proposons</h2>
+        <ul style="margin-left: 2rem; line-height: 2;">
+            <li><strong>Cours structurés :</strong> Des cours organisés par thèmes (variables, conditions, boucles, fonctions)</li>
+            <li><strong>Leçons interactives :</strong> Chaque leçon contient des explications claires et des exemples de code</li>
+            <li><strong>Évaluations :</strong> Testez vos connaissances avec des quiz à la fin de chaque leçon</li>
+            <li><strong>Suivi de progression :</strong> Suivez votre avancement dans votre tableau de bord personnel</li>
+        </ul>
+    </div>
+    
+    <div style="margin-bottom: 2rem;">
+        <h2>Pourquoi Python ?</h2>
+        <p>
+            Python est l'un des langages de programmation les plus populaires au monde. Sa syntaxe claire et intuitive
+            en fait un choix idéal pour les débutants, tout en étant puissant enough pour être utilisé dans des projets
+            professionnels complexes.
+        </p>
+    </div>
+    
+    <div>
+        <h2>Rejoignez-nous</h2>
+        <p>
+            Prêt à commencer votre apprentissage ? <a href="{% url 'accounts:register' %}">Inscrivez-vous</a> gratuitement
+            et accédez à tous nos cours dès maintenant !
+        </p>
+    </div>
+</div>
+{% endblock %}

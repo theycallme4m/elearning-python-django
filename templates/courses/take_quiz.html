@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Évaluation - {{ lesson.title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <nav style="margin-bottom: 1rem;">
+        <a href="{% url 'courses:lesson_detail' course.slug lesson.slug %}" class="btn btn-secondary">← Retour à la leçon</a>
+    </nav>
+    
+    <h1 class="card-title">{{ quiz.title }}</h1>
+    {% if quiz.description %}
+        <p style="margin-bottom: 2rem;">{{ quiz.description }}</p>
+    {% endif %}
+    <p style="margin-bottom: 2rem;"><strong>Score minimum requis :</strong> {{ quiz.passing_score }}%</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <ul class="errorlist">
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+        
+        <div style="margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">Soumettre les réponses</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

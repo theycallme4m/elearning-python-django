@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ lesson.title }} - {{ course.title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <nav style="margin-bottom: 1rem;">
+        <a href="{% url 'courses:course_detail' course.slug %}" class="btn btn-secondary">← Retour au cours</a>
+    </nav>
+    
+    <h1 class="card-title">{{ lesson.title }}</h1>
+    
+    <div style="margin-bottom: 2rem;">
+        <h2>Contenu de la leçon</h2>
+        <div style="white-space: pre-wrap; line-height: 1.8;">{{ lesson.content }}</div>
+    </div>
+    
+    {% if lesson.code_example %}
+        <div style="margin-bottom: 2rem;">
+            <h2>Exemple de code</h2>
+            <div class="code-block">
+                <code>{{ lesson.code_example }}</code>
+            </div>
+        </div>
+    {% endif %}
+    
+    <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid #eee;">
+        {% if not progress.completed %}
+            <form method="post" action="{% url 'courses:complete_lesson' course.slug lesson.slug %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success">Marquer comme complétée</button>
+            </form>
+        {% else %}
+            <p style="color: #27ae60; font-weight: bold;">✓ Cette leçon est complétée</p>
+        {% endif %}
+        
+        {% if quiz %}
+            <a href="{% url 'courses:take_quiz' course.slug lesson.slug %}" class="btn btn-primary" style="margin-left: 1rem;">Passer l'évaluation</a>
+        {% endif %}
+    </div>
+    
+    <div style="margin-top: 2rem; display: flex; justify-content: space-between;">
+        {% if previous_lesson %}
+            <a href="{% url 'courses:lesson_detail' course.slug previous_lesson.slug %}" class="btn btn-secondary">← Leçon précédente</a>
+        {% else %}
+            <span></span>
+        {% endif %}
+        
+        {% if next_lesson %}
+            <a href="{% url 'courses:lesson_detail' course.slug next_lesson.slug %}" class="btn btn-secondary">Leçon suivante →</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
